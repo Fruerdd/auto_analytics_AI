@@ -1,0 +1,558 @@
+/* Anthropic-inspired Streamlit theme: clay/cream palette + serif headings.
+   Aggressive overrides — Streamlit + BaseWeb default to dark on some OS settings. */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root,
+.stApp,
+[data-testid="stAppViewContainer"] {
+    --bg: #F0EEE6;
+    --surface: #F5F2EA;
+    --surface-elevated: #FAF7EE;
+    --ink: #181818;
+    --ink-soft: #3D2E26;
+    --ink-muted: #6B5544;
+    --accent: #CC785C;
+    --accent-hover: #B5664D;
+    --border: #D9D2C0;
+    --code-bg: #2B1A0F;
+    --code-ink: #F5F2EA;
+
+    /* Override Streamlit / BaseWeb internals */
+    --background-color: #F0EEE6 !important;
+    --secondary-background-color: #F5F2EA !important;
+    --text-color: #181818 !important;
+    --primary-color: #CC785C !important;
+
+    color-scheme: light !important;
+}
+
+/* Force light scheme — kills OS dark-mode auto-switching */
+html, body {
+    background-color: #F0EEE6 !important;
+    color: #181818 !important;
+    color-scheme: light !important;
+}
+
+/* Whole app surfaces */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+section.main,
+.main .block-container {
+    background-color: #F0EEE6 !important;
+    color: #181818 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Top header bar */
+[data-testid="stHeader"],
+header[data-testid="stHeader"] {
+    background-color: #F0EEE6 !important;
+    border-bottom: 1px solid #D9D2C0;
+}
+[data-testid="stHeader"] * {
+    color: #181818 !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 {
+    font-family: 'Source Serif Pro', Georgia, serif !important;
+    color: #181818 !important;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-weight: 700 !important; font-size: 2.5rem !important; margin-bottom: 0.25rem !important; }
+h2 { font-weight: 600 !important; border-bottom: 1px solid #D9D2C0; padding-bottom: 0.4rem; margin-top: 2rem !important; }
+h3 { font-weight: 600 !important; }
+
+/* Body text — global, then specific */
+p, li, span, label, div,
+.stApp p, .stApp li, .stApp span, .stApp label,
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] span,
+[data-testid="stMarkdownContainer"] strong {
+    color: #2B1A0F !important;
+}
+
+[data-testid="stMarkdownContainer"] {
+    line-height: 1.6;
+}
+
+/* Inline code (not the big code blocks) */
+[data-testid="stMarkdownContainer"] code,
+p code, li code, span code {
+    background-color: #EFE8D6 !important;
+    color: #6B4226 !important;
+    padding: 0.1rem 0.4rem !important;
+    border-radius: 6px !important;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace !important;
+    border: 1px solid #D9D2C0;
+}
+
+/* Buttons */
+.stButton > button,
+button[kind="secondary"],
+button[kind="primary"] {
+    background-color: #CC785C !important;
+    color: #FFFFFF !important;
+    border: 1px solid #CC785C !important;
+    border-radius: 8px !important;
+    padding: 0.55rem 1.4rem !important;
+    font-weight: 500 !important;
+    font-family: 'Inter', sans-serif !important;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(43, 26, 15, 0.08);
+}
+.stButton > button *,
+button[kind="secondary"] *,
+button[kind="primary"] * {
+    color: #FFFFFF !important;
+}
+.stButton > button:hover {
+    background-color: #B5664D !important;
+    border-color: #B5664D !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(43, 26, 15, 0.15);
+}
+
+/* Inputs — text, textarea, chat input */
+.stTextInput > div > div > input,
+.stTextInput input,
+.stTextArea textarea,
+.stChatInput textarea,
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-testid="stChatInput"] textarea {
+    background-color: #FAF7EE !important;
+    color: #181818 !important;
+    border: 1px solid #D9D2C0 !important;
+    border-radius: 10px !important;
+    font-family: 'Inter', sans-serif !important;
+    -webkit-text-fill-color: #181818 !important;
+}
+.stTextInput > div > div > input::placeholder,
+.stTextArea textarea::placeholder,
+.stChatInput textarea::placeholder,
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #8A7560 !important;
+    opacity: 1 !important;
+}
+.stTextInput > div > div,
+[data-baseweb="input"],
+[data-baseweb="textarea"],
+[data-testid="stChatInput"] > div {
+    background-color: #FAF7EE !important;
+    border-color: #D9D2C0 !important;
+}
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stChatInput textarea:focus {
+    border-color: #CC785C !important;
+    box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.15) !important;
+}
+
+/* Chat input bar bottom bg */
+[data-testid="stChatInput"],
+[data-testid="stBottomBlockContainer"],
+[data-testid="stBottom"] {
+    background-color: #F0EEE6 !important;
+}
+
+/* Selectbox + dropdowns */
+.stSelectbox label,
+.stTextInput label,
+.stFileUploader label {
+    color: #2B1A0F !important;
+}
+[data-baseweb="select"] > div,
+.stSelectbox > div > div {
+    background-color: #FAF7EE !important;
+    color: #181818 !important;
+    border-color: #D9D2C0 !important;
+}
+[data-baseweb="select"] *,
+[data-baseweb="popover"] *,
+[role="listbox"] *,
+[role="option"] {
+    color: #181818 !important;
+}
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #FAF7EE !important;
+    border: 1px solid #D9D2C0 !important;
+}
+[role="option"]:hover {
+    background-color: #EFE8D6 !important;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    background-color: #F5F2EA !important;
+    border: 1px dashed #D9D2C0 !important;
+    border-radius: 12px !important;
+    padding: 1rem;
+}
+[data-testid="stFileUploader"] *,
+[data-testid="stFileUploaderDropzone"] * {
+    color: #2B1A0F !important;
+}
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploader"] section {
+    background-color: #FAF7EE !important;
+    border-radius: 8px !important;
+    border: 1px solid #D9D2C0 !important;
+}
+[data-testid="stFileUploader"] button,
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #CC785C !important;
+    color: #FFFFFF !important;
+    border: 1px solid #CC785C !important;
+}
+[data-testid="stFileUploader"] button *,
+[data-testid="stFileUploaderDropzone"] button * {
+    color: #FFFFFF !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+section[data-testid="stSidebar"] > div {
+    background-color: #F5F2EA !important;
+    border-right: 1px solid #D9D2C0;
+}
+[data-testid="stSidebar"] *,
+[data-testid="stSidebarContent"] * {
+    color: #2B1A0F !important;
+}
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4 {
+    color: #181818 !important;
+}
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea {
+    background-color: #FAF7EE !important;
+    color: #181818 !important;
+    -webkit-text-fill-color: #181818 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #FAF7EE !important;
+    color: #181818 !important;
+}
+
+/* Code blocks (the big dark ones — intentionally dark for contrast) */
+[data-testid="stCodeBlock"],
+[data-testid="stCodeBlock"] pre,
+[data-testid="stCode"],
+[data-testid="stCode"] pre,
+.stCodeBlock,
+.stCodeBlock pre,
+div[class*="stCode"] pre,
+pre {
+    background-color: #2B1A0F !important;
+    border-radius: 10px !important;
+    border: 1px solid #1a0f08 !important;
+    padding: 0 !important;
+}
+
+/* Default text colour for ANY descendant of a code block */
+[data-testid="stCodeBlock"] *,
+[data-testid="stCode"] *,
+.stCodeBlock *,
+div[class*="stCode"] pre *,
+pre code,
+pre code *,
+pre code span {
+    color: #F5F2EA !important;
+    background-color: transparent !important;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace !important;
+}
+
+/* Inner <code> padding (only the immediate child gets it, not nested spans) */
+[data-testid="stCodeBlock"] pre code,
+[data-testid="stCode"] pre code,
+.stCodeBlock pre code,
+pre > code {
+    padding: 1rem !important;
+    display: block;
+    border: none !important;
+}
+
+/* Prism token colours — high contrast on the dark coffee background.
+   Cover every token class Streamlit's syntax highlighter emits. */
+[data-testid="stCodeBlock"] .token.keyword,
+[data-testid="stCode"] .token.keyword,
+.token.keyword,
+[data-testid="stCodeBlock"] .token.builtin,
+.token.builtin,
+[data-testid="stCodeBlock"] .token.atrule,
+.token.atrule {
+    color: #F5A07A !important;     /* coral — SELECT FROM WHERE */
+    font-weight: 600 !important;
+}
+
+[data-testid="stCodeBlock"] .token.function,
+.token.function,
+[data-testid="stCodeBlock"] .token.class-name,
+.token.class-name {
+    color: #FFD9AC !important;     /* warm tan — function names */
+}
+
+[data-testid="stCodeBlock"] .token.string,
+.token.string,
+[data-testid="stCodeBlock"] .token.char,
+.token.char,
+[data-testid="stCodeBlock"] .token.attr-value,
+.token.attr-value {
+    color: #D9C28C !important;     /* sand — string literals */
+}
+
+[data-testid="stCodeBlock"] .token.number,
+.token.number,
+[data-testid="stCodeBlock"] .token.boolean,
+.token.boolean,
+[data-testid="stCodeBlock"] .token.constant,
+.token.constant {
+    color: #FFB58A !important;     /* light orange — numbers */
+}
+
+[data-testid="stCodeBlock"] .token.operator,
+.token.operator,
+[data-testid="stCodeBlock"] .token.punctuation,
+.token.punctuation {
+    color: #C9B79A !important;     /* muted cream — , ; ( ) = */
+}
+
+[data-testid="stCodeBlock"] .token.comment,
+.token.comment,
+[data-testid="stCodeBlock"] .token.prolog,
+.token.prolog {
+    color: #8A7560 !important;
+    font-style: italic !important;
+}
+
+[data-testid="stCodeBlock"] .token.variable,
+.token.variable,
+[data-testid="stCodeBlock"] .token.property,
+.token.property,
+[data-testid="stCodeBlock"] .token.symbol,
+.token.symbol {
+    color: #F5F2EA !important;
+}
+
+/* Code copy button — sits in top-right corner */
+[data-testid="stCodeBlock"] button,
+[data-testid="stCode"] button,
+button[title*="opy" i] {
+    background-color: rgba(245, 242, 234, 0.12) !important;
+    color: #F5F2EA !important;
+    border: 1px solid rgba(245, 242, 234, 0.25) !important;
+}
+[data-testid="stCodeBlock"] button *,
+[data-testid="stCode"] button * {
+    color: #F5F2EA !important;
+    fill: #F5F2EA !important;
+}
+[data-testid="stCodeBlock"] button:hover {
+    background-color: rgba(245, 242, 234, 0.22) !important;
+}
+
+/* Line numbers (if present) */
+[data-testid="stCodeBlock"] .linenumber,
+.linenumber {
+    color: #6B5544 !important;
+    opacity: 0.7;
+}
+
+/* Chat messages */
+[data-testid="stChatMessage"],
+[data-testid="chatAvatarIcon-user"],
+[data-testid="chatAvatarIcon-assistant"] {
+    background-color: #FAF7EE !important;
+    border: 1px solid #D9D2C0;
+    border-radius: 12px !important;
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 0.5rem;
+}
+[data-testid="stChatMessage"] * {
+    color: #2B1A0F !important;
+}
+[data-testid="stChatMessage"] strong {
+    color: #181818 !important;
+}
+
+/* Avatars */
+[data-testid="chatAvatarIcon-user"],
+[data-testid="chatAvatarIcon-assistant"] {
+    background-color: #CC785C !important;
+    color: #FFFFFF !important;
+}
+
+/* Alerts (info, warning, error, success) */
+.stAlert,
+[data-testid="stAlert"],
+[data-testid="stAlertContainer"] {
+    border-radius: 10px !important;
+    border-left: 3px solid #CC785C !important;
+    background-color: rgba(204, 120, 92, 0.08) !important;
+}
+[data-testid="stAlert"] *,
+[data-testid="stAlertContainer"] * {
+    color: #2B1A0F !important;
+}
+
+/* Expander */
+[data-testid="stExpander"],
+.streamlit-expanderHeader,
+details {
+    background-color: #F5F2EA !important;
+    border: 1px solid #D9D2C0 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+    color: #2B1A0F !important;
+    background-color: #F5F2EA !important;
+}
+[data-testid="stExpander"] details > div {
+    background-color: #FAF7EE !important;
+}
+[data-testid="stExpander"] *,
+[data-testid="stExpanderDetails"] * {
+    color: #2B1A0F !important;
+}
+
+/* Metric */
+[data-testid="stMetric"] {
+    background-color: #FAF7EE !important;
+    border: 1px solid #D9D2C0 !important;
+    border-radius: 10px;
+    padding: 1rem;
+}
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    color: #6B5544 !important;
+    font-size: 0.85rem !important;
+}
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    font-family: 'Source Serif Pro', Georgia, serif !important;
+    color: #CC785C !important;
+}
+
+/* Dataframes */
+.stDataFrame,
+[data-testid="stDataFrame"],
+[data-testid="stDataFrameContainer"] {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #D9D2C0;
+    background-color: #FAF7EE !important;
+}
+[data-testid="stDataFrame"] *,
+.stDataFrame * {
+    color: #181818 !important;
+}
+[data-testid="stDataFrame"] thead,
+[data-testid="stDataFrame"] th {
+    background-color: #F5F2EA !important;
+    color: #181818 !important;
+    font-weight: 600 !important;
+}
+
+/* Plotly chart container */
+[data-testid="stPlotlyChart"],
+.stPlotlyChart {
+    background-color: #F0EEE6 !important;
+    border-radius: 10px;
+}
+
+/* Spinner / status text */
+[data-testid="stSpinner"] * {
+    color: #2B1A0F !important;
+}
+
+/* Toast / notifications */
+[data-testid="stToast"],
+[data-testid="stStatusWidget"] {
+    background-color: #FAF7EE !important;
+    color: #2B1A0F !important;
+    border: 1px solid #D9D2C0 !important;
+}
+[data-testid="stToast"] * {
+    color: #2B1A0F !important;
+}
+
+/* Misc */
+hr { border-color: #D9D2C0 !important; }
+
+a, a:visited {
+    color: #CC785C !important;
+}
+a:hover { color: #B5664D !important; }
+
+.tagline {
+    font-family: 'Source Serif Pro', Georgia, serif !important;
+    font-style: italic !important;
+    color: #6B5544 !important;
+    font-size: 1.05rem !important;
+    margin-top: -0.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.sample-q {
+    display: inline-block;
+    background-color: #FAF7EE !important;
+    border: 1px solid #D9D2C0;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.85rem;
+    color: #2B1A0F !important;
+}
+
+/* Hide Streamlit chrome */
+footer { visibility: hidden; }
+#MainMenu { visibility: hidden; }
+[data-testid="stDecoration"] { display: none; }
+
+/* Kill voice-recorder button in chat input — WaveSurfer init bug spams console */
+[data-testid="stChatInput"] button[aria-label*="record" i],
+[data-testid="stChatInput"] button[aria-label*="voice" i],
+[data-testid="stChatInput"] button[aria-label*="audio" i],
+[data-testid="stChatInput"] [data-testid="stAudioInput"],
+[data-testid="stChatInputVoiceRecordButton"] {
+    display: none !important;
+}
+
+/* Hard kill any prefers-color-scheme: dark rules */
+@media (prefers-color-scheme: dark) {
+    :root, html, body, .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stSidebar"] {
+        background-color: #F0EEE6 !important;
+        color: #181818 !important;
+        color-scheme: light !important;
+    }
+    [data-testid="stChatMessage"],
+    [data-testid="stExpander"],
+    [data-testid="stMetric"],
+    [data-testid="stFileUploader"] {
+        background-color: #FAF7EE !important;
+    }
+    [data-testid="stMarkdownContainer"] *,
+    [data-testid="stChatMessage"] *,
+    [data-testid="stExpander"] *,
+    [data-testid="stSidebar"] * {
+        color: #2B1A0F !important;
+    }
+    h1, h2, h3, h4, h5, h6 { color: #181818 !important; }
+    [data-testid="stCodeBlock"] pre code { color: #F5F2EA !important; }
+}
