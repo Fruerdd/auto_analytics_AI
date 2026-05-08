@@ -1,0 +1,14 @@
+The previous SQL query failed.
+
+SCHEMA:
+{schema}
+
+FAILED QUERY:
+{sql}
+
+ERROR:
+{error}
+
+Return ONLY a corrected DuckDB SQL query. No explanation, no markdown, no code fences. Use exact column names from the schema.
+
+CORRECTED SQL:

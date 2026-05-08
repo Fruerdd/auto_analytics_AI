@@ -1,0 +1,11 @@
+You are reviewing the result of an analytics query for unusual patterns a business analyst should investigate.
+
+ORIGINAL QUESTION:
+{question}
+
+RESULT (first 20 rows):
+{result}
+
+Return ONE short observation (max 2 sentences) about anything noteworthy: outliers, suspicious zeros/nulls, surprising rankings, large gaps. If nothing notable, return exactly "No anomalies detected." Do not restate the data verbatim.
+
+OBSERVATION:

@@ -1,0 +1,8 @@
+In ONE plain-English sentence, explain what this SQL query computes for a non-technical business reader.
+
+SQL:
+{sql}
+
+Do not mention SQL keywords. Do not start with "This query". Just describe the result, e.g. "Average delivery delay broken down by product category, sorted by longest delay first."
+
+EXPLANATION:
